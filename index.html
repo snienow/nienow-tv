@@ -371,6 +371,9 @@ add('max','M','docs','',`Hoop Dreams (1994)`);
 add('max','M','scifi','',`The Hobbit trilogy [action,kids] {An Unexpected Journey, The Desolation of Smaug, The Battle of the Five Armies}`);
 add('pluto','M','comedy','',`Austin Powers: International Man of Mystery (1997) [action]; Anchorman: The Legend of Ron Burgundy (2004)`);
 add('yt','M','comedy','',`Billy Madison (1995) {Free with ads on YouTube}`);
+/* household cartoons (Sam, Dec 20 2026). FOX holds new episodes until winter 2027, date TBA (TVLine). American Dad! reruns air on TBS mornings (TV Insider). King of the Hill is Hulu only. */
+add('ytv','S','animation','',`American Dad! [comedy] {TBS reruns most mornings · new episodes back on FOX in early 2027}`);
+add('ytv','S','animation','',`Family Guy [comedy]; Bob's Burgers [comedy,kids]`,'New episodes back on FOX Sundays in early 2027 · tap Add to Library to record');
 add('max','S','drama','',`The Sopranos [crime]; The Wire [crime]; Succession; Chernobyl; Mare of Easttown [crime]; The Gilded Age; Boardwalk Empire [crime]; Big Little Lies [thriller]; The Leftovers [scifi]; Station Eleven [scifi]; Perry Mason [crime]; Deadwood [western]`);
 add('max','S','comedy','',`Veep; Curb Your Enthusiasm; Barry [crime]; Hacks; The Righteous Gemstones; Somebody Somewhere [drama]; Our Flag Means Death [romance]; The Fresh Prince of Bel-Air; Last Week Tonight with John Oliver`);
 /* free-service favorites from Rotten Tomatoes' free-movies list (updated Dec 4, 2026) */
@@ -484,7 +487,10 @@ for(const r of RAW){
   if(r.d)for(const d of r.d)if(!it.d.includes(d))it.d.push(d);
 }
 /* lead cast, up to five names */
-const CAST=`The Hobbit trilogy|Martin Freeman, Ian McKellen, Richard Armitage, Orlando Bloom, Cate Blanchett
+const CAST=`American Dad!|Seth MacFarlane, Wendy Schaal, Scott Grimes, Rachael MacFarlane, Dee Bradley Baker
+Family Guy|Seth MacFarlane, Alex Borstein, Seth Green, Mila Kunis
+Bob's Burgers|H. Jon Benjamin, Kristen Schaal, John Roberts, Dan Mintz, Eugene Mirman
+The Hobbit trilogy|Martin Freeman, Ian McKellen, Richard Armitage, Orlando Bloom, Cate Blanchett
 Austin Powers: International Man of Mystery (1997)|Mike Myers, Elizabeth Hurley, Michael York, Robert Wagner, Seth Green
 Anchorman: The Legend of Ron Burgundy (2004)|Will Ferrell, Christina Applegate, Paul Rudd, Steve Carell, David Koechner
 Billy Madison (1995)|Adam Sandler, Bridgette Wilson, Bradley Whitford, Darren McGavin
@@ -1621,9 +1627,12 @@ const reGenre=(list,to)=>{for(const t of list){const it=M.get(norm(t));if(!it)co
 reGenre(['Nature','BBC Earth','PBS Nature'],'nature');
 reGenre(['This Old House','The Bob Ross Channel',"America's Test Kitchen",'Fixer Upper: Chip Bought a Mansion'],'howto');
 /* household favorites (Sam, Dec 20 2026): FAV are the ones named, LIKE are in the same vein. Both get an "Our Favorites" shelf and sort first in every shelf. Match by display title. */
-{const FAV=['The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
+{const FAV=['American Dad!','Family Guy',"Bob's Burgers",'The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
 LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','Billy Madison','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
 for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f){it.fav=f;if(!it.g.includes('fav'))it.g.push('fav')}}}
+/* shelves the household doesn't browse (Sam, Dec 20 2026): their titles move to a related shelf and stay searchable */
+{const OFF={classic:'comedy',western:'action',romance:'drama',crime:'thriller'};
+for(const it of M.values()){const keep=it.g.filter(g=>!(g in OFF));it.g=keep.length&&!(keep.length===1&&keep[0]==='fav')?keep:[...new Set(it.g.map(g=>OFF[g]||g))]}}
 for(const t of ['Mark Rober','Smarter Every Day']){const it=M.get(norm(t));if(it&&!it.g.includes('howto'))it.g.push('howto')}
 /* animated titles from the free services and broadcast */
 for(const t of ['Coraline','Waltz with Bashir','Bee Movie','Captain Underpants','Kung Fu Panda Holiday','Open Season 3','The Secret Life of Pets','The Secret Life of Pets 2','Arthur Christmas','An All Dogs Christmas Carol','The Bear Who Slept Through Christmas','Christmas Carol: The Movie','Flight Before Christmas',"Adam Sandler's Eight Crazy Nights",'The Simpsons','Universal Basic Guys','Grimsburg','Beavis and Butt-Head Do America','Sonic the Hedgehog','Strawberry Shortcake','Baby Shark TV']){
