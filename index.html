@@ -221,8 +221,8 @@ const GEN=[
  ['animation','Animation','#00acc1','#fff'],['drama','Drama','#ad1457','#fff'],['crime','Crime & Mystery','#1a2b5f','#fff'],
  ['reality','Reality & Game Shows','#9e9d24','#fff'],['thriller','Thriller','#546e7a','#fff'],['romance','Romance','#f06292','#fff'],
  ['kids','Kids & Family','#4fc3f7','#141414'],['classic','Classic TV','#b08d57','#fff'],['western','Westerns','#a0522d','#fff']];
-/* Holiday leads from Nov 15 through Jan 6; the rest of the year it drops to the end */
-{const n=new Date(),md=(n.getMonth()+1)*100+n.getDate();if(md>106&&md<1115){const hi=GEN.findIndex(g=>g[0]==='holiday');GEN.push(GEN.splice(hi,1)[0])}}
+/* Holiday leads from Nov 15 through Dec 19; the rest of the year it drops to the end (Sam, Dec 20 2026) */
+{const n=new Date(),md=(n.getMonth()+1)*100+n.getDate();if(md>1219||md<1115){const hi=GEN.findIndex(g=>g[0]==='holiday');GEN.push(GEN.splice(hi,1)[0])}}
 const GM=Object.fromEntries(GEN.map(g=>[g[0],{name:g[1],c:g[2],t:g[3]}]));
 const SV={
  ytv:{n:'YouTube TV',c:'#e5172b',t:'#fff',paid:1},
