@@ -153,6 +153,9 @@ main{padding-top:18px;padding-bottom:40px}
 .card .star[aria-pressed=true]{color:#ffd54a}
 .card .hide:hover,.card .star:hover{background:rgba(0,0,0,.5)}
 .note{color:var(--mut);font-size:14px;margin:-4px 0 12px}
+.cpy{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+#copyBox{display:block;width:100%;height:140px;margin:0 0 12px;font:14px/1.4 inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+#copyBox[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;font-size:15px;max-width:calc(100vw - 32px);box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
 .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1589,8 +1592,11 @@ const st={q:'',type:'all',svc:new Set(Object.keys(SV)),newOnly:false,adFree:fals
 /* hidden titles: one shared list in the artifact's db (owner writes, everyone reads); this device keeps a copy and its own extras */
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* household hidden list built into the app, so every phone gets it with the next update. Keys are item keys (norm(title), or 'rent-'+norm(title) for rentals). Refresh from the "Copy hidden list" button. */
+const HIDDEN_BUILTIN=new Set([]);
+let unhid=new Set(lsGet('tvdash-unhidden'));
 let shared=new Set(lsGet('tvdash-hidden-shared')),local=new Set(lsGet('tvdash-hidden-local')),sync=false,hdoc=null,writing=false,dirty=false,wTimer=0;
-const isHid=k=>shared.has(k)||local.has(k);
+const isHid=k=>(HIDDEN_BUILTIN.has(k)&&!unhid.has(k))||shared.has(k)||local.has(k);
 const hidCount=()=>ALL.filter(i=>isHid(i.k)).length;
 async function flush(){
   if(writing){dirty=true;return}
@@ -1599,6 +1605,7 @@ async function flush(){
   catch(e){if(e&&e.code==='unavailable'){dirty=true}else{sync=false;for(const k of shared)local.add(k);lsSet('tvdash-hidden-local',[...local]);render()}}
   writing=false;if(dirty&&sync){clearTimeout(wTimer);wTimer=setTimeout(flush,1500)}}
 function setHidden(k,on){
+  if(HIDDEN_BUILTIN.has(k)){on?unhid.delete(k):unhid.add(k);lsSet('tvdash-unhidden',[...unhid])}
   if(sync){if(local.size){for(const x of local)shared.add(x);local.clear();lsSet('tvdash-hidden-local',[])}
     on?shared.add(k):shared.delete(k);lsSet('tvdash-hidden-shared',[...shared]);clearTimeout(wTimer);wTimer=setTimeout(flush,700)}
   else{on?local.add(k):local.delete(k);lsSet('tvdash-hidden-local',[...local])}}
@@ -2663,7 +2670,7 @@ const art=(i,sg)=>{
   (S[sc]||S.house)();
   g+=`<rect width="${W}" height="${H}" fill="url(#vshade)"/>`;
   return`<span class="artw"><svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg></span>`};
-const btns=(i,on)=>`<button class="star" data-k="${esc(i.k)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} my list: ${esc(i.title)}">${on?'★':'☆'}</button>${(()=>{const h=isHid(i.k),fixed=h&&!sync&&!local.has(i.k);return fixed?'':`<button class="hide" data-k="${esc(i.k)}" data-h="${h?1:0}" aria-label="${h?'Show again':'Hide, not interested'}: ${esc(i.title)}" title="${h?'Show again':'Not interested'}">${h?'↺':'✕'}</button>`})()}`;
+const btns=(i,on)=>`<button class="star" data-k="${esc(i.k)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} my list: ${esc(i.title)}">${on?'★':'☆'}</button>${(()=>{const h=isHid(i.k),fixed=h&&!sync&&!local.has(i.k)&&!HIDDEN_BUILTIN.has(i.k);return fixed?'':`<button class="hide" data-k="${esc(i.k)}" data-h="${h?1:0}" aria-label="${h?'Show again':'Hide, not interested'}: ${esc(i.title)}" title="${h?'Show again':'Not interested'}">${h?'↺':'✕'}</button>`})()}`;
 const rlink=t=>'https://www.google.com/search?q='+encodeURIComponent('rent '+t+' 2026 movie');
 const card=(i,sg)=>{const on=mine.has(i.k);
   if(i.rent){const G=GM[i.g[0]];return`<div class="card rentc" style="--cc:${G.c};--ct:${G.t};--cm:${G.t==='#fff'?'#fff':'#141414'}"><a class="artl" href="${rlink(i.title)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${art(i,i.g[0])}</a><a class="t" href="${rlink(i.title)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="k">Movie · ${esc(G.name)} · rent from ${esc(i.when)}</div><div class="rt"><span title="Rotten Tomatoes critics">🍅 ${i.rc}% critics</span><span title="Rotten Tomatoes audience">🍿 ${i.ra}% audience</span></div><div class="why">${esc(i.why)}</div>${i.cast?`<div class="c">With ${esc(i.cast)}</div>`:''}${btns(i,on)}</div>`}
@@ -2686,7 +2693,7 @@ function render(){liveSort();renderRent();
       return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,g[0])).join('')}</div></section>`}).join('');
   }else{
     const g=GM[st.genre];
-    out.innerHTML=`${g?`<div class="sh" style="--gc:${g.c}"><h2>${g.name}<span>${list.length}</span></h2><button data-g="all">← All genres</button></div>`:`<div class="sh" style="--gc:var(--red)"><h2>${st.hid?'Hidden':st.mine?'My list':'Results'}<span>${list.length}</span></h2></div>${st.hid?`<p class="note">${sync?'Tap ↺ to bring a title back. This list is the same on every device.':'Tap ↺ to bring a title back. Titles you hide here stay hidden on this device; the household list only changes from the owner’s account.'}</p>`:''}`}<div class="grid"${g?` style="--gc:${g.c};--gt:${g.t};--gm:${g.t==='#fff'?'#fff':'#141414'}"`:''}>${list.slice(0,st.limit).map(x=>card(x,g?st.genre:undefined)).join('')}</div>${list.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,list.length-st.limit)} more</button>`:''}`;
+    out.innerHTML=`${g?`<div class="sh" style="--gc:${g.c}"><h2>${g.name}<span>${list.length}</span></h2><button data-g="all">← All genres</button></div>`:`<div class="sh" style="--gc:var(--red)"><h2>${st.hid?'Hidden':st.mine?'My list':'Results'}<span>${list.length}</span></h2></div>${st.hid?`<p class="note">${sync?'Tap ↺ to bring a title back. This list is the same on every device.':'Tap ↺ to bring a title back on this device.'} To share these with every phone, tap Copy hidden list and send it to Claude.</p><p class="note"><button class="cpy" id="copyHid">Copy hidden list</button> <span id="copyMsg" role="status"></span></p><textarea id="copyBox" readonly hidden aria-label="Hidden list"></textarea>`:''}`}<div class="grid"${g?` style="--gc:${g.c};--gt:${g.t};--gm:${g.t==='#fff'?'#fff':'#141414'}"`:''}>${list.slice(0,st.limit).map(x=>card(x,g?st.genre:undefined)).join('')}</div>${list.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,list.length-st.limit)} more</button>`:''}`;
   }
 }
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();if(st.q)st.genre='all';st.limit=60;render()});
@@ -2700,7 +2707,13 @@ const onCardClick=e=>{
   const s=e.target.closest('.star');if(s){const k=s.dataset.k;mine.has(k)?mine.delete(k):mine.add(k);save();const on=mine.has(k);s.setAttribute('aria-pressed',on);s.textContent=on?'★':'☆';if(st.mine)render();return}
   const h=e.target.closest('.hide');if(h){const k=h.dataset.k,on=h.dataset.h!=='1',it=ALL.find(x=>x.k===k);setHidden(k,on);render();if(on)toast(it?it.title:'',k);return}
   const g=e.target.closest('.sh [data-g]');if(g){pickG(g.dataset.g);return}
-  if(e.target.id==='more'){st.limit+=60;render()}};
+  if(e.target.id==='more'){st.limit+=60;render()}
+  if(e.target.id==='copyHid'){
+    const its=ALL.filter(i=>isHid(i.k)).sort((a,b)=>a.title.localeCompare(b.title));
+    const txt='Nienow TV hidden list ('+its.length+')\n'+its.map(i=>i.title+(i.rent?' (rental)':'')+' ['+i.k+']').join('\n');
+    const box=document.getElementById('copyBox'),msg=document.getElementById('copyMsg');
+    const show=()=>{box.value=txt;box.hidden=false;box.focus();box.select();msg.textContent='Select all and copy this text.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Copied '+its.length+' titles. Paste them to Claude.'},show);else show()}};
 out.addEventListener('click',onCardClick);document.getElementById('rent').addEventListener('click',onCardClick);
 const toastEl=document.getElementById('toast');let tT=0,lastK='';
 function toast(t,k){lastK=k;document.getElementById('toastT').textContent='Hidden: '+t;toastEl.hidden=false;clearTimeout(tT);tT=setTimeout(()=>toastEl.hidden=true,5000)}
