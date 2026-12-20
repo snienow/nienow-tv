@@ -215,7 +215,7 @@ main{padding-top:18px;padding-bottom:40px}
 <script>
 {
 const GEN=[
- ['sports','Live Sports','#1e66d0','#fff'],['holiday','Holiday','#c62828','#fff'],
+ ['sports','Live Sports','#1e66d0','#fff'],['fav','Our Favorites','#0d4f4a','#fff'],['holiday','Holiday','#c62828','#fff'],
  ['scifi','Sci-Fi & Fantasy','#6a3fb5','#fff'],['comedy','Comedy','#f2b705','#141414'],['action','Action','#e8590c','#fff'],
  ['docs','Documentaries','#5d4037','#fff'],['nature','Nature','#2e7d32','#fff'],['howto','How-to & Home','#00897b','#fff'],
  ['animation','Animation','#00acc1','#fff'],['drama','Drama','#ad1457','#fff'],['crime','Crime & Mystery','#1a2b5f','#fff'],
@@ -367,6 +367,10 @@ add('max','M','action','',`The Dark Knight (2008) [crime]; Atomic Blonde (2017) 
 add('max','M','drama','',`Lady Bird (2017) [comedy]; Sing Street (2016) [romance]; Birdman (2014) [comedy]; Room (2015); Battle of the Sexes (2017) [comedy]; Hell or High Water (2016) [crime,western]; Joker (2019) [crime,thriller]; Little Women (1949) [romance]`);
 add('max','M','romance','',`Singin' in the Rain (1952) [comedy]; Meet Me in St. Louis (1944) [holiday]`);
 add('max','M','docs','',`Hoop Dreams (1994)`);
+/* favorites check (JustWatch, Dec 2026): Hobbit films on HBO Max; Austin Powers and Anchorman free on Pluto TV; Billy Madison free on YouTube */
+add('max','M','scifi','',`The Hobbit trilogy [action,kids] {An Unexpected Journey, The Desolation of Smaug, The Battle of the Five Armies}`);
+add('pluto','M','comedy','',`Austin Powers: International Man of Mystery (1997) [action]; Anchorman: The Legend of Ron Burgundy (2004)`);
+add('yt','M','comedy','',`Billy Madison (1995) {Free with ads on YouTube}`);
 add('max','S','drama','',`The Sopranos [crime]; The Wire [crime]; Succession; Chernobyl; Mare of Easttown [crime]; The Gilded Age; Boardwalk Empire [crime]; Big Little Lies [thriller]; The Leftovers [scifi]; Station Eleven [scifi]; Perry Mason [crime]; Deadwood [western]`);
 add('max','S','comedy','',`Veep; Curb Your Enthusiasm; Barry [crime]; Hacks; The Righteous Gemstones; Somebody Somewhere [drama]; Our Flag Means Death [romance]; The Fresh Prince of Bel-Air; Last Week Tonight with John Oliver`);
 /* free-service favorites from Rotten Tomatoes' free-movies list (updated Dec 4, 2026) */
@@ -480,7 +484,11 @@ for(const r of RAW){
   if(r.d)for(const d of r.d)if(!it.d.includes(d))it.d.push(d);
 }
 /* lead cast, up to five names */
-const CAST=`Elf (2003)|Will Ferrell, James Caan, Zooey Deschanel, Bob Newhart, Mary Steenburgen
+const CAST=`The Hobbit trilogy|Martin Freeman, Ian McKellen, Richard Armitage, Orlando Bloom, Cate Blanchett
+Austin Powers: International Man of Mystery (1997)|Mike Myers, Elizabeth Hurley, Michael York, Robert Wagner, Seth Green
+Anchorman: The Legend of Ron Burgundy (2004)|Will Ferrell, Christina Applegate, Paul Rudd, Steve Carell, David Koechner
+Billy Madison (1995)|Adam Sandler, Bridgette Wilson, Bradley Whitford, Darren McGavin
+Elf (2003)|Will Ferrell, James Caan, Zooey Deschanel, Bob Newhart, Mary Steenburgen
 National Lampoon's Christmas Vacation (1989)|Chevy Chase, Beverly D'Angelo, Randy Quaid, Juliette Lewis, Johnny Galecki
 A Christmas Story (1983)|Peter Billingsley, Darren McGavin, Melinda Dillon
 Gremlins (1984)|Zach Galligan, Phoebe Cates, Hoyt Axton, Corey Feldman
@@ -1191,6 +1199,7 @@ The Fallout|2021
 The Housemaid|2025
 The Long Walk|2025
 The Lord of the Rings trilogy|2001–03
+The Hobbit trilogy|2012–14
 The Smashing Machine|2025
 The Suicide Squad|2021
 Trap|2024
@@ -1611,6 +1620,10 @@ for(const it of M.values()){if(it.t!=='L'&&it.g.includes('sports')){it.g=it.g.fi
 const reGenre=(list,to)=>{for(const t of list){const it=M.get(norm(t));if(!it)continue;const i=it.g.indexOf('docs');if(i>=0)it.g[i]=to;else if(!it.g.includes(to))it.g.unshift(to)}};
 reGenre(['Nature','BBC Earth','PBS Nature'],'nature');
 reGenre(['This Old House','The Bob Ross Channel',"America's Test Kitchen",'Fixer Upper: Chip Bought a Mansion'],'howto');
+/* household favorites (Sam, Dec 20 2026): FAV are the ones named, LIKE are in the same vein. Both get an "Our Favorites" shelf and sort first in every shelf. Match by display title. */
+{const FAV=['The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
+LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','Billy Madison','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
+for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f){it.fav=f;if(!it.g.includes('fav'))it.g.push('fav')}}}
 for(const t of ['Mark Rober','Smarter Every Day']){const it=M.get(norm(t));if(it&&!it.g.includes('howto'))it.g.push('howto')}
 /* animated titles from the free services and broadcast */
 for(const t of ['Coraline','Waltz with Bashir','Bee Movie','Captain Underpants','Kung Fu Panda Holiday','Open Season 3','The Secret Life of Pets','The Secret Life of Pets 2','Arthur Christmas','An All Dogs Christmas Carol','The Bear Who Slept Through Christmas','Christmas Carol: The Movie','Flight Before Christmas',"Adam Sandler's Eight Crazy Nights",'The Simpsons','Universal Basic Guys','Grimsburg','Beavis and Butt-Head Do America','Sonic the Hedgehog','Strawberry Shortcake','Baby Shark TV']){
@@ -1620,7 +1633,7 @@ for(const t of ['Beetlejuice Beetlejuice','Coraline','The Last of Us']){const it
 const ALL=[...M.values()].filter(i=>!i.g.includes('horror')&&!(i.until&&Date.parse(i.until)<Date.now())&&!(i.from&&Date.parse(i.from)>Date.now()));
 RENT.forEach(([t,g,c,a,when,why,cast],ri)=>ALL.push({ri,k:'rent-'+norm(t),title:t,t:'M',g:[g],s:['rent'],rent:1,rc:c,ra:a,when,why,cast,year:2026,notes:[]}));
 const noAds=i=>i.s.some(s=>SV[s].noads);
-const rank=it=>it.t==='L'?-100+(it.pri||50):(noAds(it)?0:it.s.includes('ytv')?2:4)+(it.a==='Dec'?0:1);
+const rank=it=>it.t==='L'?-100+(it.pri||50):(noAds(it)?0:it.s.includes('ytv')?2:4)+(it.a==='Dec'?0:1)-(it.fav||0)*10;
 /* Live sports run in order of airtime: on now first, then next to start. Times are CT; slots are the usual ones for each league. */
 const AIR={
 'Detroit Lions at Atlanta Falcons':{at:[['2026-12-06T18:00:00Z','2026-12-06T21:30:00Z']]},
@@ -2015,6 +2028,7 @@ The Housemaid|key
 The Last of Us|leaf
 The Long Walk|road
 The Lord of the Rings trilogy|band
+The Hobbit trilogy|dragon
 The Marlow Murder Club|lens
 The Penguin|umbrella
 The Pitt|medcross
@@ -2792,7 +2806,7 @@ function render(){liveSort();renderRent();
   if(!list.length){out.innerHTML=`<p class="empty">${st.hid?'Nothing hidden. Tap ✕ on any title you are not interested in.':st.mine?'Nothing on your list yet. Tap the ☆ on any title to save it here.':'No titles match. Try turning more services back on or clearing the search.'}</p>`;return}
   if(st.genre==='all'&&!st.q&&!st.mine&&!st.hid){
     out.innerHTML=GEN.map(g=>{const its=list.filter(i=>i.g.includes(g[0]));if(!its.length)return'';
-      return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,g[0])).join('')}</div></section>`}).join('');
+      return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,g[0]==='fav'?x.g.find(k=>k!=='fav'):g[0])).join('')}</div></section>`}).join('');
   }else{
     const g=GM[st.genre];
     out.innerHTML=`${g?`<div class="sh" style="--gc:${g.c}"><h2>${g.name}<span>${list.length}</span></h2><button data-g="all">← All genres</button></div>`:`<div class="sh" style="--gc:var(--red)"><h2>${st.hid?'Hidden':st.mine?'My list':'Results'}<span>${list.length}</span></h2></div>${st.hid?`<p class="note">${sync?'Tap ↺ to bring a title back. This list is the same on every device.':'Tap ↺ to bring a title back on this device.'} To share these with every phone, tap Copy hidden list and send it to Claude.</p><p class="note"><button class="cpy" id="copyHid">Copy hidden list</button> <span id="copyMsg" role="status"></span></p><textarea id="copyBox" readonly hidden aria-label="Hidden list"></textarea>`:''}`}<div class="grid"${g?` style="--gc:${g.c};--gt:${g.t};--gm:${g.t==='#fff'?'#fff':'#141414'}"`:''}>${list.slice(0,st.limit).map(x=>card(x,g?st.genre:undefined)).join('')}</div>${list.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,list.length-st.limit)} more</button>`:''}`;
