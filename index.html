@@ -215,7 +215,7 @@ main{padding-top:18px;padding-bottom:40px}
 <script>
 {
 const GEN=[
- ['sports','Live Sports','#1e66d0','#fff'],['tvfav','TV Favorites','#3d2c8d','#fff'],['fav','Favorite Movies','#0d4f4a','#fff'],['holiday','Holiday','#c62828','#fff'],
+ ['sports','Live Sports','#1e66d0','#fff'],['holiday','Holiday','#c62828','#fff'],
  ['scifi','Sci-Fi & Fantasy','#6a3fb5','#fff'],['comedy','Comedy','#f2b705','#141414'],['action','Action','#e8590c','#fff'],
  ['docs','Documentaries','#5d4037','#fff'],['nature','Nature','#2e7d32','#fff'],['howto','How-to & Home','#00897b','#fff'],
  ['animation','Animation','#00acc1','#fff'],['drama','Drama','#ad1457','#fff'],['crime','Crime & Mystery','#1a2b5f','#fff'],
@@ -1629,7 +1629,7 @@ reGenre(['This Old House','The Bob Ross Channel',"America's Test Kitchen",'Fixer
 /* household favorites (Sam, Dec 20 2026): FAV are titles Sam named, LIKE are in the same vein (epic fantasy and sci-fi, 90s-2000s goofball comedies, adult cartoons). Only titles on our services; Sam's other examples (Star Wars, Family Guy, Bob's Burgers, King of the Hill...) are taste signals, not cards. Both get an "Our Favorites" shelf and sort first in every shelf. Match by display title. */
 {const FAV=['American Dad!','Saturday Night Live','SNL Vault','The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
 LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','The Fifth Element','Gladiator','The Mummy','Snowpiercer','Arrival','Blade Runner 2049','Big Trouble in Little China','The NeverEnding Story','Ghostbusters','Beetlejuice','The Iron Giant','Rick and Morty','Harley Quinn','Billy Madison','Caddyshack','Tropic Thunder','Anchorman 2: The Legend Continues','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
-for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f){it.fav=f;const fg=it.t==='M'?'fav':'tvfav';if(!it.g.includes(fg))it.g.push(fg)}}}
+for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f)it.fav=f}}
 /* shelves the household doesn't browse (Sam, Dec 20 2026): their titles move to a related shelf and stay searchable */
 {const OFF={classic:'comedy',western:'action',romance:'comedy',crime:'thriller'};
 for(const it of M.values()){const keep=it.g.filter(g=>!(g in OFF));it.g=keep.length&&!(keep.length===1&&keep[0]==='fav')?keep:[...new Set(it.g.map(g=>OFF[g]||g))]}}
@@ -1707,7 +1707,8 @@ const airKey=it=>{const a=AIR[it.title],now=Date.now();if(!a)return Infinity;let
   if(a.w)for(let d=-1;d<=7;d++){const day=new Date(now+d*864e5),off=ctOff(day),p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).formatToParts(day),v=k=>p.find(q=>q.type===k).value,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(v('weekday'));
     a.w.forEach(([dw,t])=>{if(dw!==wd)return;const[hh,mm]=t.split(':').map(Number),st=Date.UTC(+v('year'),+v('month')-1,+v('day'),hh-off,mm);take(st,st+a.h*36e5)})}
   return best};
-const liveSort=()=>{const ak=new Map(ALL.filter(i=>i.t==='L').map(i=>[i,airKey(i)]));ALL.sort((a,b)=>a.t==='L'&&b.t==='L'?(ak.get(a)-ak.get(b))||((a.pri||50)-(b.pri||50)):rank(a)-rank(b)||a.title.localeCompare(b.title))};
+/* live games by airtime; elsewhere, titles with an upcoming airing (AIR) come first in time order, then favorites and the rest (Sam, Dec 20 2026) */
+const liveSort=()=>{const ak=new Map(ALL.filter(i=>AIR[i.title]).map(i=>[i,airKey(i)])),k=i=>ak.has(i)?ak.get(i):Infinity;ALL.sort((a,b)=>a.t==='L'&&b.t==='L'?(k(a)-k(b))||((a.pri||50)-(b.pri||50)):(a.t==='L')!==(b.t==='L')?rank(a)-rank(b):(k(a)-k(b))||rank(a)-rank(b)||a.title.localeCompare(b.title))};
 liveSort();
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2819,8 +2820,8 @@ function render(){liveSort();renderRent();
   if(st.q){const q=sNorm(st.q).trim(),ws=q.split(' ').filter(Boolean),sc=i=>{const t=sNorm(i.title);return t.includes(q)?(t.startsWith(q)||t.includes(' '+q)?0:1):i._q.includes(q)?2:ws.every(w=>t.includes(w))?3:4};list.sort((a,b)=>sc(a)-sc(b))}
   if(!list.length){out.innerHTML=`<p class="empty">${st.hid?'Nothing hidden. Tap ✕ on any title you are not interested in.':st.mine?'Nothing on your list yet. Tap the ☆ on any title to save it here.':'No titles match. Try turning more services back on or clearing the search.'}</p>`;return}
   if(st.genre==='all'&&!st.q&&!st.mine&&!st.hid){
-    out.innerHTML=GEN.map(g=>{if(SKIP_SHELF.has(g[0]))return'';const its=list.filter(i=>i.g.includes(g[0]));if(g[0]==='tvfav'){const ak=new Map(its.map(i=>[i,airKey(i)]));its.sort((a,b)=>(ak.get(a)-ak.get(b))||rank(a)-rank(b))}if(!its.length)return'';
-      return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,/fav$/.test(g[0])?x.g.find(k=>!/fav$/.test(k))||g[0]:g[0])).join('')}</div></section>`}).join('');
+    out.innerHTML=GEN.map(g=>{if(SKIP_SHELF.has(g[0]))return'';const its=list.filter(i=>i.g.includes(g[0]));if(!its.length)return'';
+      return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,g[0])).join('')}</div></section>`}).join('');
   }else{
     const g=GM[st.genre];
     out.innerHTML=`${g?`<div class="sh" style="--gc:${g.c}"><h2>${g.name}<span>${list.length}</span></h2><button data-g="all">← All genres</button></div>`:`<div class="sh" style="--gc:var(--red)"><h2>${st.hid?'Hidden':st.mine?'My list':'Results'}<span>${list.length}</span></h2></div>${st.hid?`<p class="note">${sync?'Tap ↺ to bring a title back. This list is the same on every device.':'Tap ↺ to bring a title back on this device.'} To share these with every phone, tap Copy hidden list and send it to Claude.</p><p class="note"><button class="cpy" id="copyHid">Copy hidden list</button> <span id="copyMsg" role="status"></span></p><textarea id="copyBox" readonly hidden aria-label="Hidden list"></textarea>`:''}`}<div class="grid"${g?` style="--gc:${g.c};--gt:${g.t};--gm:${g.t==='#fff'?'#fff':'#141414'}"`:''}>${list.slice(0,st.limit).map(x=>card(x,g?st.genre:undefined)).join('')}</div>${list.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,list.length-st.limit)} more</button>`:''}`;
