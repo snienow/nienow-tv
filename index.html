@@ -373,7 +373,6 @@ add('pluto','M','comedy','',`Austin Powers: International Man of Mystery (1997) 
 add('yt','M','comedy','',`Billy Madison (1995) {Free with ads on YouTube}`);
 /* household cartoons (Sam, Dec 20 2026). FOX holds new episodes until winter 2027, date TBA (TVLine). American Dad! reruns air on TBS mornings (TV Insider). King of the Hill is Hulu only. */
 add('ytv','S','animation','',`American Dad! [comedy] {TBS reruns most mornings · new episodes back on FOX in early 2027}`);
-add('ytv','S','animation','',`Family Guy [comedy]; Bob's Burgers [comedy,kids]`,'New episodes back on FOX Sundays in early 2027 · tap Add to Library to record');
 add('max','S','drama','',`The Sopranos [crime]; The Wire [crime]; Succession; Chernobyl; Mare of Easttown [crime]; The Gilded Age; Boardwalk Empire [crime]; Big Little Lies [thriller]; The Leftovers [scifi]; Station Eleven [scifi]; Perry Mason [crime]; Deadwood [western]`);
 add('max','S','comedy','',`Veep; Curb Your Enthusiasm; Barry [crime]; Hacks; The Righteous Gemstones; Somebody Somewhere [drama]; Our Flag Means Death [romance]; The Fresh Prince of Bel-Air; Last Week Tonight with John Oliver`);
 /* free-service favorites from Rotten Tomatoes' free-movies list (updated Dec 4, 2026) */
@@ -488,8 +487,6 @@ for(const r of RAW){
 }
 /* lead cast, up to five names */
 const CAST=`American Dad!|Seth MacFarlane, Wendy Schaal, Scott Grimes, Rachael MacFarlane, Dee Bradley Baker
-Family Guy|Seth MacFarlane, Alex Borstein, Seth Green, Mila Kunis
-Bob's Burgers|H. Jon Benjamin, Kristen Schaal, John Roberts, Dan Mintz, Eugene Mirman
 The Hobbit trilogy|Martin Freeman, Ian McKellen, Richard Armitage, Orlando Bloom, Cate Blanchett
 Austin Powers: International Man of Mystery (1997)|Mike Myers, Elizabeth Hurley, Michael York, Robert Wagner, Seth Green
 Anchorman: The Legend of Ron Burgundy (2004)|Will Ferrell, Christina Applegate, Paul Rudd, Steve Carell, David Koechner
@@ -1626,9 +1623,9 @@ for(const it of M.values()){if(it.t!=='L'&&it.g.includes('sports')){it.g=it.g.fi
 const reGenre=(list,to)=>{for(const t of list){const it=M.get(norm(t));if(!it)continue;const i=it.g.indexOf('docs');if(i>=0)it.g[i]=to;else if(!it.g.includes(to))it.g.unshift(to)}};
 reGenre(['Nature','BBC Earth','PBS Nature'],'nature');
 reGenre(['This Old House','The Bob Ross Channel',"America's Test Kitchen",'Fixer Upper: Chip Bought a Mansion'],'howto');
-/* household favorites (Sam, Dec 20 2026): FAV are the ones named, LIKE are in the same vein. Both get an "Our Favorites" shelf and sort first in every shelf. Match by display title. */
-{const FAV=['American Dad!','Family Guy',"Bob's Burgers",'The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
-LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','Billy Madison','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
+/* household favorites (Sam, Dec 20 2026): FAV are titles Sam named, LIKE are in the same vein (epic fantasy and sci-fi, 90s-2000s goofball comedies, adult cartoons). Only titles on our services; Sam's other examples (Star Wars, Family Guy, Bob's Burgers, King of the Hill...) are taste signals, not cards. Both get an "Our Favorites" shelf and sort first in every shelf. Match by display title. */
+{const FAV=['American Dad!','The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
+LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','The Fifth Element','Gladiator','The Mummy','Snowpiercer','Arrival','Blade Runner 2049','Big Trouble in Little China','The NeverEnding Story','The Goonies','Ghostbusters','Beetlejuice','Mars Attacks!','The Iron Giant','Rick and Morty','Harley Quinn','Billy Madison','Caddyshack','Tropic Thunder','Anchorman 2: The Legend Continues','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
 for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f){it.fav=f;if(!it.g.includes('fav'))it.g.push('fav')}}}
 /* shelves the household doesn't browse (Sam, Dec 20 2026): their titles move to a related shelf and stay searchable */
 {const OFF={classic:'comedy',western:'action',romance:'drama',crime:'thriller'};
