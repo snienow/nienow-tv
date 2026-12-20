@@ -318,6 +318,8 @@ add('max','M','drama','Dec',`A Star Is Born (2018) [romance]; BlacKkKlansman [cr
 add('max','M','thriller','Dec',`Prisoners [crime]; Bad Times at the El Royale [crime]`);
 add('max','M','horror','Dec',`Scream 2; Scream 3; Scream 4; Unfriended: Dark Web`);
 add('max','M','holiday','Dec',`Tapping Into Christmas {Dec 6} [romance]`);
+/* HBO Max library holiday classics (movie-list.com, best Christmas movies on HBO Max, Dec 2026); they often leave in January */
+add('max','M','holiday','',`Elf (2003) [comedy,kids]; National Lampoon's Christmas Vacation (1989) [comedy]; A Christmas Story (1983) [comedy,kids]; Gremlins (1984) [comedy,scifi]; The Man Who Invented Christmas (2017) [drama]; 8-Bit Christmas (2021) [kids,comedy]; A Christmas Story Christmas (2022) [comedy]; Four Christmases (2008) [comedy,romance]; Christmas with the Kranks (2004) [comedy]; Just Friends (2005) [comedy,romance]; Holiday Harmony (2022) [kids]`);
 /* HBO Max: library picks (TV Guide's best-movies list, Nov 20, 2026) */
 add('max','M','scifi','',`Dune; Dune: Part Two [action]; The Lord of the Rings trilogy [action]; Superman [action]; Supergirl [action]; Furiosa: A Mad Max Saga [action]; Godzilla x Kong: The New Empire [action]; The Long Walk [thriller]; The Bride! [horror]; Backrooms [horror]`);
 add('max','M','action','',`One Battle After Another [drama]; The Batman [crime]; The Suicide Squad [comedy]; Warfare [drama]; The Death of Robin Hood [drama]; They Will Kill You [horror]`);
@@ -426,7 +428,18 @@ for(const r of RAW){
   if(r.d)for(const d of r.d)if(!it.d.includes(d))it.d.push(d);
 }
 /* lead cast, up to five names */
-const CAST=`A Star Is Born (2018)|Bradley Cooper, Lady Gaga, Sam Elliott
+const CAST=`Elf (2003)|Will Ferrell, James Caan, Zooey Deschanel, Bob Newhart, Mary Steenburgen
+National Lampoon's Christmas Vacation (1989)|Chevy Chase, Beverly D'Angelo, Randy Quaid, Juliette Lewis, Johnny Galecki
+A Christmas Story (1983)|Peter Billingsley, Darren McGavin, Melinda Dillon
+Gremlins (1984)|Zach Galligan, Phoebe Cates, Hoyt Axton, Corey Feldman
+The Man Who Invented Christmas (2017)|Dan Stevens, Christopher Plummer, Jonathan Pryce
+8-Bit Christmas (2021)|Neil Patrick Harris, Winslow Fegley, June Diane Raphael, Steve Zahn
+A Christmas Story Christmas (2022)|Peter Billingsley, Erinn Hayes, Julie Hagerty
+Four Christmases (2008)|Vince Vaughn, Reese Witherspoon, Robert Duvall, Sissy Spacek, Jon Voight
+Christmas with the Kranks (2004)|Tim Allen, Jamie Lee Curtis, Dan Aykroyd
+Just Friends (2005)|Ryan Reynolds, Amy Smart, Anna Faris
+Holiday Harmony (2022)|Annie Jacob, Brooke Shields, Jeffrey Bowyer-Chapman
+A Star Is Born (2018)|Bradley Cooper, Lady Gaga, Sam Elliott
 Bad Times at the El Royale|Jeff Bridges, Cynthia Erivo, Dakota Johnson, Jon Hamm, Chris Hemsworth
 Batman: Knightfall Part 1|Anson Mount, Pablo Schreiber, Bruce Boxleitner, Michael Mando
 Beat Bobby Flay|Bobby Flay
