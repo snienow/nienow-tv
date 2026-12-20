@@ -215,7 +215,7 @@ main{padding-top:18px;padding-bottom:40px}
 <script>
 {
 const GEN=[
- ['sports','Live Sports','#1e66d0','#fff'],['fav','Our Favorites','#0d4f4a','#fff'],['holiday','Holiday','#c62828','#fff'],
+ ['sports','Live Sports','#1e66d0','#fff'],['tvfav','TV Favorites','#3d2c8d','#fff'],['fav','Favorite Movies','#0d4f4a','#fff'],['holiday','Holiday','#c62828','#fff'],
  ['scifi','Sci-Fi & Fantasy','#6a3fb5','#fff'],['comedy','Comedy','#f2b705','#141414'],['action','Action','#e8590c','#fff'],
  ['docs','Documentaries','#5d4037','#fff'],['nature','Nature','#2e7d32','#fff'],['howto','How-to & Home','#00897b','#fff'],
  ['animation','Animation','#00acc1','#fff'],['drama','Drama','#ad1457','#fff'],['crime','Crime & Mystery','#1a2b5f','#fff'],
@@ -334,7 +334,7 @@ add('ytv','S','comedy','',`Impractical Jokers`,'truTV reruns, on DVR');
 add('ytv,yt','S','comedy','',`Saturday Night Live`,'NBC · Saturdays 10:30 PM CT · sketches free on YouTube',['Sat'],'10:30c');
 
 /* HBO Max (Standard plan): December 2026 arrivals (TVLine, Boston.com) */
-add('max','S','scifi','Dec',`Harry Potter and the Philosopher's Stone {HBO Original series · Dec 25} [kids,drama]`);
+add('max','S','scifi','Dec',`Harry Potter and the Philosopher's Stone {HBO Original series · first 2 episodes Fri, Dec 25 at 2:00 AM CT, then Sundays 7 PM CT Jan 3–Feb 7} [kids,drama]`);
 add('max','S','crime','Dec',`C.B. Strike: The Running Grave {HBO Original · Season 5 from Dec 7} [drama]; Luther {Seasons 1-5 · mid-December} [thriller]; My Favorite Murder {HBO docuseries · Dec 3} [docs]; My Brother's Killer {Dec 4} [docs]`);
 add('max','S','comedy','Dec',`It's Florida, Man {Season 3 · Dec 4} [docs]`);
 add('max','S','animation','Dec',`Teen Titans Go! {Season 9 · Dec 20} [kids,comedy]; We Baby Bears {New episodes Dec 6} [kids]`);
@@ -374,7 +374,7 @@ add('max','M','scifi','',`The Hobbit trilogy [action,kids] {An Unexpected Journe
 add('pluto','M','comedy','',`Austin Powers: International Man of Mystery (1997) [action]; Anchorman: The Legend of Ron Burgundy (2004)`);
 add('yt','M','comedy','',`Billy Madison (1995) {Free with ads on YouTube}`);
 /* household cartoons (Sam, Dec 20 2026). FOX holds new episodes until winter 2027, date TBA (TVLine). American Dad! reruns air on TBS mornings (TV Insider). King of the Hill is Hulu only. */
-add('ytv','S','animation','',`American Dad! [comedy] {TBS reruns most mornings · new episodes back on FOX in early 2027}`);
+add('ytv','S','animation','',`American Dad! [comedy] {TBS · holiday episodes Thu, Dec 24 at 4:00 and 4:30 AM CT · new episodes back on FOX in early 2027}`);
 add('max','S','drama','',`The Sopranos [crime]; The Wire [crime]; Succession; Chernobyl; Mare of Easttown [crime]; The Gilded Age; Boardwalk Empire [crime]; Big Little Lies [thriller]; The Leftovers [scifi]; Station Eleven [scifi]; Perry Mason [crime]; Deadwood [western]`);
 add('max','S','comedy','',`Veep; Curb Your Enthusiasm; Barry [crime]; Hacks; The Righteous Gemstones; Somebody Somewhere [drama]; Our Flag Means Death [romance]; The Fresh Prince of Bel-Air; Last Week Tonight with John Oliver`);
 /* free-service favorites from Rotten Tomatoes' free-movies list (updated Dec 4, 2026) */
@@ -1628,10 +1628,10 @@ reGenre(['Nature','BBC Earth','PBS Nature'],'nature');
 reGenre(['This Old House','The Bob Ross Channel',"America's Test Kitchen",'Fixer Upper: Chip Bought a Mansion'],'howto');
 /* household favorites (Sam, Dec 20 2026): FAV are titles Sam named, LIKE are in the same vein (epic fantasy and sci-fi, 90s-2000s goofball comedies, adult cartoons). Only titles on our services; Sam's other examples (Star Wars, Family Guy, Bob's Burgers, King of the Hill...) are taste signals, not cards. Both get an "Our Favorites" shelf and sort first in every shelf. Match by display title. */
 {const FAV=['American Dad!','Saturday Night Live','SNL Vault','The Lord of the Rings trilogy','The Hobbit trilogy','Game of Thrones','House of the Dragon','A Knight of the Seven Kingdoms','Austin Powers: International Man of Mystery','Tommy Boy','Happy Gilmore'],
-LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','The Fifth Element','Gladiator','The Mummy','Snowpiercer','Arrival','Blade Runner 2049','Big Trouble in Little China','The NeverEnding Story','The Goonies','Ghostbusters','Beetlejuice','Mars Attacks!','The Iron Giant','Rick and Morty','Harley Quinn','Billy Madison','Caddyshack','Tropic Thunder','Anchorman 2: The Legend Continues','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
-for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f){it.fav=f;if(!it.g.includes('fav'))it.g.push('fav')}}}
+LIKE=['Dune','Dune: Part Two','Harry Potter and the Sorcerer\'s Stone','Harry Potter and the Chamber of Secrets','Harry Potter and the Prisoner of Azkaban','Harry Potter and the Goblet of Fire','Harry Potter and the Order of the Phoenix','Harry Potter and the Half-Blood Prince','Harry Potter and the Deathly Hallows: Part 1','Harry Potter and the Deathly Hallows: Part 2','Harry Potter and the Philosopher\'s Stone','Furiosa: A Mad Max Saga','The Green Knight','The Fifth Element','Gladiator','The Mummy','Snowpiercer','Arrival','Blade Runner 2049','Big Trouble in Little China','The NeverEnding Story','Ghostbusters','Beetlejuice','The Iron Giant','Rick and Morty','Harley Quinn','Billy Madison','Caddyshack','Tropic Thunder','Anchorman 2: The Legend Continues','Anchorman: The Legend of Ron Burgundy','Step Brothers','Ace Ventura: Pet Detective','Galaxy Quest','The NeverEnding Story'];
+for(const it of M.values()){const f=FAV.includes(it.title)?2:LIKE.includes(it.title)?1:0;if(f){it.fav=f;const fg=it.t==='M'?'fav':'tvfav';if(!it.g.includes(fg))it.g.push(fg)}}}
 /* shelves the household doesn't browse (Sam, Dec 20 2026): their titles move to a related shelf and stay searchable */
-{const OFF={classic:'comedy',western:'action',romance:'drama',crime:'thriller'};
+{const OFF={classic:'comedy',western:'action',romance:'comedy',crime:'thriller'};
 for(const it of M.values()){const keep=it.g.filter(g=>!(g in OFF));it.g=keep.length&&!(keep.length===1&&keep[0]==='fav')?keep:[...new Set(it.g.map(g=>OFF[g]||g))]}}
 for(const t of ['Mark Rober','Smarter Every Day']){const it=M.get(norm(t));if(it&&!it.g.includes('howto'))it.g.push('howto')}
 /* animated titles from the free services and broadcast */
@@ -1693,6 +1693,9 @@ const AIR={
 'Coventry City vs. Chelsea':{at:[['2026-12-27T14:00:00Z','2026-12-27T16:00:00Z']]},
 'Manchester United vs. Nottingham Forest':{at:[['2026-12-27T16:30:00Z','2026-12-27T18:30:00Z']]},
 'Crystal Palace vs. Arsenal':{at:[['2026-12-27T19:00:00Z','2026-12-27T21:00:00Z']]},
+"Harry Potter and the Philosopher's Stone":{at:[['2026-12-25T08:00:00Z','2026-12-25T10:00:00Z'],['2027-01-04T01:00:00Z','2027-01-04T02:00:00Z'],['2027-01-11T01:00:00Z','2027-01-11T02:00:00Z'],['2027-01-18T01:00:00Z','2027-01-18T02:00:00Z'],['2027-01-25T01:00:00Z','2027-01-25T02:00:00Z'],['2027-02-01T01:00:00Z','2027-02-01T02:00:00Z'],['2027-02-08T01:00:00Z','2027-02-08T02:00:00Z']]},
+'Saturday Night Live':{w:[[6,'22:30']],h:1.5},
+'American Dad!':{at:[['2026-12-24T10:00:00Z','2026-12-24T11:00:00Z']]},
 'Liga MX returns Fri, Jan 8':{at:[['2027-01-09T01:00:00Z','2027-01-11T06:00:00Z']]},
 'NHL':{w:[[3,'18:00'],[6,'18:00']],h:3},
 'Premier League soccer':{w:[[6,'06:30'],[0,'07:00']],h:5},
@@ -2799,13 +2802,15 @@ const btns=(i,on)=>`<button class="star" data-k="${esc(i.k)}" aria-pressed="${on
 const rlink=t=>'https://www.google.com/search?q='+encodeURIComponent('rent '+t+' 2026 movie');
 const card=(i,sg)=>{const on=mine.has(i.k);
   if(i.rent){const G=GM[i.g[0]];return`<div class="card rentc" style="--cc:${G.c};--ct:${G.t};--cm:${G.t==='#fff'?'#fff':'#141414'}"><a class="artl" href="${rlink(i.title)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${art(i,i.g[0])}</a><a class="t" href="${rlink(i.title)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="k">Movie · ${esc(G.name)} · rent from ${esc(i.when)}</div><div class="rt"><span title="Rotten Tomatoes critics">🍅 ${i.rc}% critics</span><span title="Rotten Tomatoes audience">🍿 ${i.ra}% audience</span></div><div class="why">${esc(i.why)}</div>${i.cast?`<div class="c">With ${esc(i.cast)}</div>`:''}${btns(i,on)}</div>`}
-  const pg=GM[sg]||GM[i.g[0]]||{c:'#666',t:'#fff'};return`<div class="card" style="--cc:${pg.c};--ct:${pg.t};--cm:${pg.t==='#fff'?'#fff':'#141414'}"><a class="artl" href="${link(i)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${art(i,sg)}</a><a class="t" href="${link(i)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="k">${TY[i.t]}${i.t==='L'&&airKey(i)<=Date.now()?' · <span class="nw">On now</span>':''}${i.year?' · '+i.year:''}${i.a==='Dec'?' · <span class="nw">New</span>':''}${noAds(i)?' · <span class="na">No ads</span>':''}</div>${i.notes[0]?`<div class="n">${esc(i.notes[0])}</div>`:''}${i.cast?`<div class="c">With ${esc(i.cast)}</div>`:''}<div class="bd">${i.s.map(badge).join('')}</div>${btns(i,on)}</div>`};
+  const pg=GM[sg]||GM[i.g[0]]||{c:'#666',t:'#fff'};return`<div class="card" style="--cc:${pg.c};--ct:${pg.t};--cm:${pg.t==='#fff'?'#fff':'#141414'}"><a class="artl" href="${link(i)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${art(i,sg)}</a><a class="t" href="${link(i)}" target="_blank" rel="noopener">${esc(i.title)}</a><div class="k">${TY[i.t]}${i.t==='L'&&airKey(i)<=Date.now()?' · <span class="nw">On now</span>':''}${i.t!=='L'&&AIR[i.title]?(()=>{const n=airKey(i);return n===Infinity?'':n<=Date.now()?' · <span class="nw">On now</span>':' · <span class="nw">Next: '+esc(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(n))+' CT</span>'})():''}${i.year?' · '+i.year:''}${i.a==='Dec'?' · <span class="nw">New</span>':''}${noAds(i)?' · <span class="na">No ads</span>':''}</div>${i.notes[0]?`<div class="n">${esc(i.notes[0])}</div>`:''}${i.cast?`<div class="c">With ${esc(i.cast)}</div>`:''}<div class="bd">${i.s.map(badge).join('')}</div>${btns(i,on)}</div>`};
 const out=document.getElementById('out');
 function renderRent(){const el=document.getElementById('rentStrip');if(!el)return;
   const rs=ALL.filter(i=>i.rent&&!isHid(i.k)).sort((x,y)=>x.ri-y.ri),n=ALL.filter(i=>i.rent).length-rs.length;
   document.getElementById('rentN').textContent=rs.length;
   el.innerHTML=rs.length?rs.map(i=>card(i)).join(''):'<p class="empty">You have hidden every rental. Tap Hidden at the top to bring any back.</p>';
   document.getElementById('rentHid').textContent=n?`${n} hidden · tap Hidden at the top to see them`:''}
+/* shelves the household doesn't browse; titles stay searchable (Sam, Dec 20 2026) */
+const SKIP_SHELF=new Set(['drama']);
 function render(){liveSort();renderRent();
   document.getElementById('hidN').textContent=hidCount();
   const base=ALL.filter(i=>matches(i,true));
@@ -2814,8 +2819,8 @@ function render(){liveSort();renderRent();
   if(st.q){const q=sNorm(st.q).trim(),ws=q.split(' ').filter(Boolean),sc=i=>{const t=sNorm(i.title);return t.includes(q)?(t.startsWith(q)||t.includes(' '+q)?0:1):i._q.includes(q)?2:ws.every(w=>t.includes(w))?3:4};list.sort((a,b)=>sc(a)-sc(b))}
   if(!list.length){out.innerHTML=`<p class="empty">${st.hid?'Nothing hidden. Tap ✕ on any title you are not interested in.':st.mine?'Nothing on your list yet. Tap the ☆ on any title to save it here.':'No titles match. Try turning more services back on or clearing the search.'}</p>`;return}
   if(st.genre==='all'&&!st.q&&!st.mine&&!st.hid){
-    out.innerHTML=GEN.map(g=>{const its=list.filter(i=>i.g.includes(g[0]));if(!its.length)return'';
-      return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,g[0]==='fav'?x.g.find(k=>k!=='fav'):g[0])).join('')}</div></section>`}).join('');
+    out.innerHTML=GEN.map(g=>{if(SKIP_SHELF.has(g[0]))return'';const its=list.filter(i=>i.g.includes(g[0]));if(g[0]==='tvfav'){const ak=new Map(its.map(i=>[i,airKey(i)]));its.sort((a,b)=>(ak.get(a)-ak.get(b))||rank(a)-rank(b))}if(!its.length)return'';
+      return`<section class="shelf" style="--gc:${g[2]};--gt:${g[3]};--gm:${g[3]==='#fff'?'#fff':'#141414'}"><div class="sh"><h2>${g[1]}<span>${its.length}</span></h2>${its.length>14?`<button data-g="${g[0]}">See all ${its.length}</button>`:''}</div><div class="strip">${its.slice(0,14).map(x=>card(x,/fav$/.test(g[0])?x.g.find(k=>!/fav$/.test(k))||g[0]:g[0])).join('')}</div></section>`}).join('');
   }else{
     const g=GM[st.genre];
     out.innerHTML=`${g?`<div class="sh" style="--gc:${g.c}"><h2>${g.name}<span>${list.length}</span></h2><button data-g="all">← All genres</button></div>`:`<div class="sh" style="--gc:var(--red)"><h2>${st.hid?'Hidden':st.mine?'My list':'Results'}<span>${list.length}</span></h2></div>${st.hid?`<p class="note">${sync?'Tap ↺ to bring a title back. This list is the same on every device.':'Tap ↺ to bring a title back on this device.'} To share these with every phone, tap Copy hidden list and send it to Claude.</p><p class="note"><button class="cpy" id="copyHid">Copy hidden list</button> <span id="copyMsg" role="status"></span></p><textarea id="copyBox" readonly hidden aria-label="Hidden list"></textarea>`:''}`}<div class="grid"${g?` style="--gc:${g.c};--gt:${g.t};--gm:${g.t==='#fff'?'#fff':'#141414'}"`:''}>${list.slice(0,st.limit).map(x=>card(x,g?st.genre:undefined)).join('')}</div>${list.length>st.limit?`<button class="more" id="more">Show ${Math.min(60,list.length-st.limit)} more</button>`:''}`;
