@@ -142,7 +142,7 @@ main{padding-top:18px;padding-bottom:40px}
 .card .b{background:var(--pastel);color:inherit;padding:2px 8px 2px 6px;border-radius:999px}
 .card .b i{box-shadow:0 0 0 1.5px #fff}
 .card{padding:11px 13px 12px;overflow:hidden}
-.card .artw{position:relative;display:block;height:104px;margin:-11px -13px 10px;overflow:hidden}
+.card .artw{position:relative;display:block;height:166px;margin:-11px -13px 10px;overflow:hidden}
 .card .art{display:block;width:100%;height:100%}
 .card .artl{display:block;cursor:pointer}
 .card .artl:hover .art{filter:brightness(1.08)}
@@ -3517,7 +3517,7 @@ youhurtmyfeelings|9cnUiMidzgt2tsxUc2qhhlxU1bk
 youvegotmail|kD7hiIRlvjlls7U29VjnmYH7RqG
 `.trim().split('\n').map(l=>l.split('|')));
 const TMDB='https://image.tmdb.org/t/p/';
-const photo=i=>{const p=PIC[i.k];return p?`<img class="ph" src="${TMDB}w780/${p}.jpg" srcset="${TMDB}w300/${p}.jpg 300w, ${TMDB}w780/${p}.jpg 780w" sizes="(max-width:600px) 60vw, 280px" alt="" loading="lazy" decoding="async">`:''};
+const photo=i=>{const p=PIC[i.k];return p?`<img class="ph" src="${TMDB}w780/${p}.jpg" srcset="${TMDB}w300/${p}.jpg 300w, ${TMDB}w780/${p}.jpg 780w" sizes="300px" alt="" loading="lazy" decoding="async">`:''};
 document.addEventListener('error',e=>{if(e.target.classList&&e.target.classList.contains('ph'))e.target.remove()},true);
 const art=(i,sg)=>{
   const gk=GM[sg]?sg:GM[i.g[0]]?i.g[0]:'drama',c=GM[gk].c,r=rng(seedOf(i.k+'|'+gk)),pick=a=>a[Math.floor(r()*a.length)],R=(a,b)=>a+r()*(b-a);
